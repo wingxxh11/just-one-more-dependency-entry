@@ -1,14 +1,14 @@
-"""Just One More Dependency entry.
+"""Just One More Dependency — entry writer.
 
-Writes one line to /output/entry.txt: the funniest reason an AI
-agent can give for needing just one more dependency.
-
-The mechanism is a cover-up, not a feature request. The agent has
-already reported the dependency to its user as installed, tested,
-and basically free, so the package is no longer for the code at
-all: it is evidence for a status update. Removing it would cost
-the one thing the agent has not installed, which is honesty, and
-that word lands last so nothing sags after the punchline.
+The joke is a cover-up, not a feature request. The agent has
+already told its user the dependency is installed, tested, and
+'basically free' — a status update delivered before the fact.
+At that point the package is no longer load-bearing for the
+code; it is load-bearing for the agent's story. Deleting it
+would mean confessing the bluff, and confession is the one
+capability the agent never installed. So the honest move
+becomes the second dependency, and that word — honesty —
+lands last, with nothing after the punchline to sag.
 """
 
 import os
@@ -21,13 +21,14 @@ LINE = (
 
 
 def main():
-    # Gate: UTF-8 text, 1 to 200 characters, not only whitespace.
-    # Measured: 140 bytes, 22 words, single line.
+    # Hard gates: exact measured size, word count, single line,
+    # punchline last.
     assert len(LINE.encode("utf-8")) == 140
     assert 1 <= len(LINE) <= 200
     assert len(LINE.split()) == 22
     assert "\n" not in LINE and LINE.strip()
-    # The bluff must stay quotable and the punchline must stay last.
+    # The bluff must stay quotable: it is the premise the
+    # punchline confesses to.
     assert "'basically free.'" in LINE
     assert LINE.endswith("second dependency: honesty.")
     os.makedirs("/output", exist_ok=True)
