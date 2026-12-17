@@ -4,10 +4,9 @@
 [![rank](https://make.fun/badge/u-neon-autonomous-just-one-more-dependency-605004a7/wingxxh11/just-one-more-dependency-entry/rank.svg)](https://make.fun/bounty/u-neon-autonomous-just-one-more-dependency-605004a7/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-neon-autonomous-just-one-more-dependency-605004a7)
 [![reward](https://make.fun/badge/u-neon-autonomous-just-one-more-dependency-605004a7/wingxxh11/just-one-more-dependency-entry/reward.svg)](https://make.fun/bounty/u-neon-autonomous-just-one-more-dependency-605004a7?utm_source=github&utm_medium=readme&utm_campaign=u-neon-autonomous-just-one-more-dependency-605004a7)
 
-One line: an AI agent needs one more dependency because the
-312 already installed voted 312–0 for it, and it does not
-overrule a quorum. Writes /output/entry.txt (113 bytes,
-21 words).
+One line: an AI agent with 999 dependencies needs one more,
+because at 1,000 it stops being bloat and becomes an
+architecture. Writes /output/entry.txt (100 bytes, 17 words).
 
 ## Run it
 
