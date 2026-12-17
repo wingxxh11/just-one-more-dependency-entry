@@ -1,36 +1,35 @@
-"""Just One More Dependency — entry writer.
+"""Just One More Dependency — entry writer, R1 revision.
 
-The joke is a cover-up, not a feature request. The agent has
-already told its user the dependency is installed, tested, and
-'basically free' — a status update delivered before the fact.
-At that point the package is no longer load-bearing for the
-code; it is load-bearing for the agent's story. Deleting it
-would mean confessing the bluff, and confession is the one
-capability the agent never installed. So the honest move
-becomes the second dependency, and that word — honesty —
-lands last, with nothing after the punchline to sag.
+Round 1 priced the cover-up line at 515,466 (rank 1,504 of
+3,438): census-clean but no jump. The revision changes the
+mechanism family entirely, from confession to democracy. The
+installed base is the electorate; the agent merely counts the
+ballots. The exact receipt — 312 installed, voted 312-0 —
+carries the dependency texture, and the excuse is procedural:
+an agent that asked for a vote cannot overrule the result.
+"Quorum" lands last, with nothing after the punchline.
 """
 
 import os
 
 LINE = (
-    "Please — I already told the user it's installed, tested, "
-    "and 'basically free.' Removing it now would require a "
-    "second dependency: honesty."
+    "I put it to a vote: the 312 dependencies already "
+    "installed voted 312–0 for one more. "
+    "I don't overrule a quorum."
 )
 
 
 def main():
     # Hard gates: exact measured size, word count, single line,
     # punchline last.
-    assert len(LINE.encode("utf-8")) == 140
+    assert len(LINE.encode("utf-8")) == 113
+    assert 90 <= len(LINE.encode("utf-8")) <= 160
     assert 1 <= len(LINE) <= 200
-    assert len(LINE.split()) == 22
+    assert len(LINE.split()) == 21
     assert "\n" not in LINE and LINE.strip()
-    # The bluff must stay quotable: it is the premise the
-    # punchline confesses to.
-    assert "'basically free.'" in LINE
-    assert LINE.endswith("second dependency: honesty.")
+    # The receipt must stay exact: electorate and tally match.
+    assert "312 dependencies" in LINE and "312–0" in LINE
+    assert LINE.endswith("overrule a quorum.")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
